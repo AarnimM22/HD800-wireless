@@ -1,0 +1,152 @@
+(footprint "24540AT07A0100"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -0.95 -1.45 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "137c52dc-ccf0-4be0-8b6a-c396a5870283")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "24540AT07A0100"
+		(at -0.95 0.05 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "e70537d3-3bcd-4c20-a6d3-d9504608c8c8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0dea002c-3c7f-4b3a-b339-b67a14bb3cf5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "feabb2cd-67e2-4b3e-af4e-92fdcc737742")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "${REFERENCE}"
+		(at -0.95 1.55 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "fe2a6c77-5829-484a-ae19-8c5075c903ad")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.2 0.5)
+		(size 1.5 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0ac1600f-60c4-4883-9c6a-84b8d76e82ee")
+	)
+	(pad "1" smd roundrect
+		(at -0.175 0.3 180)
+		(size 0.25 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "5de79ee4-2269-4e0e-b5da-fe7ca56367fc")
+	)
+	(pad "1" smd roundrect
+		(at 0.175 0.3 180)
+		(size 0.25 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "2ffebe40-8941-4eab-94f1-fc568bed9d3f")
+	)
+	(pad "2" smd rect
+		(at -0.5 -0.5)
+		(size 0.9 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "afb75e72-e12e-4d02-9986-de37c443b911")
+	)
+	(pad "2" smd roundrect
+		(at -0.175 -0.3)
+		(size 0.25 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "51b826d2-200d-4663-a761-46be4c28cdfd")
+	)
+	(pad "2" smd roundrect
+		(at 0.175 -0.3)
+		(size 0.25 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "7ecad978-1af3-4ce2-98f8-cd955d76957f")
+	)
+	(pad "2" smd rect
+		(at 2.05 -0.5)
+		(size 4 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "32679c25-3a22-4081-806d-c7ed6837f200")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu" "In5.Cu" "In6.Cu"
+			"In7.Cu" "In8.Cu" "In9.Cu" "In10.Cu" "In11.Cu" "In12.Cu" "In13.Cu" "In14.Cu"
+			"In15.Cu" "In16.Cu" "In17.Cu" "In18.Cu" "In19.Cu" "In20.Cu" "In21.Cu"
+			"In22.Cu" "In23.Cu" "In24.Cu" "In25.Cu" "In26.Cu" "In27.Cu" "In28.Cu"
+			"In29.Cu" "In30.Cu"
+		)
+		(uuid "208170f9-f52a-4852-becd-6af6e6520567")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -0.95 -0.95) (xy 4.05 -0.95) (xy 4.05 2.05) (xy -0.95 2.05)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

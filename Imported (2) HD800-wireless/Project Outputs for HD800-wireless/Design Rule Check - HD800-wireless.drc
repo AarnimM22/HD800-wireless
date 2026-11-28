@@ -1,0 +1,69 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\aarni\Documents\CAD\HD800\HD800-wireless\Imported (2) HD800-wireless\HD800-wireless.PcbDoc
+Date     : 28/11/2026
+Time     : 14.08.15
+
+Processing Rule : Clearance Constraint (Gap=0.15mm) (InNamedPolygon('F.Cu-GND') OR InNamedPolygon('B.Cu-GND') OR InNamedPolygon('In1.Cu-GND') OR InNamedPolygon('In2.Cu-GND') OR InNamedPolygon('In3.Cu-GND') OR InNamedPolygon('In4.Cu-GND')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.1mm) (InNetClass('Default') OR InNetClass('thin')),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Net D_P Between Track (172.872mm,19.3mm)(174.513mm,19.3mm) on F.Cu And Track (177.217mm,19.3mm)(177.389mm,19.3mm) on F.Cu 
+   Violation between Un-Routed Net Constraint: Net D_N Between Track (173mm,21.3mm)(174.412mm,21.3mm) on F.Cu And Track (177.217mm,21.2mm)(177.389mm,21.2mm) on F.Cu 
+Rule Violations :2
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.1mm) (Max=10mm) (Preferred=0.2mm) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.2mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0mm) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Board Clearance Constraint (Gap=0mm) (All)
+   Violation between Board Outline Clearance(Outline Edge): (0.093mm < 0.2mm) Between Board Edge And Track (177.496mm,12.02mm)(177.804mm,12.02mm) on F.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.113mm < 0.2mm) Between Board Edge And Track (196.265mm,12.04mm)(196.265mm,12.09mm) on F.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.113mm < 0.2mm) Between Board Edge And Track (196.265mm,12.04mm)(198.085mm,12.04mm) on F.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.113mm < 0.2mm) Between Board Edge And Track (198.085mm,12.04mm)(198.085mm,12.09mm) on F.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.163mm < 0.2mm) Between Board Edge And Track (222.33mm,12.09mm)(222.33mm,14.31mm) on B.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.163mm < 0.2mm) Between Board Edge And Track (222.33mm,12.09mm)(222.44mm,12.09mm) on B.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.163mm < 0.2mm) Between Board Edge And Track (222.44mm,12.09mm)(222.44mm,14.31mm) on B.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.163mm < 0.2mm) Between Board Edge And Track (225.83mm,12.09mm)(225.83mm,14.31mm) on B.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.163mm < 0.2mm) Between Board Edge And Track (225.83mm,12.09mm)(225.94mm,12.09mm) on B.SilkS 
+   Violation between Board Outline Clearance(Outline Edge): (0.163mm < 0.2mm) Between Board Edge And Track (225.94mm,12.09mm)(225.94mm,14.31mm) on B.SilkS 
+Rule Violations :10
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+
+Violations Detected : 12
+Waived Violations : 0
+Time Elapsed        : 00:00:00

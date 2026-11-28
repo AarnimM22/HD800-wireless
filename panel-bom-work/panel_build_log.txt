@@ -1,0 +1,222 @@
+OVERRIDE H-L1 -> DFE2R2
+OVERRIDE H-L2 -> DFE2R2
+OVERRIDE D6-C10 -> R:0:0201
+OVERRIDE D5-C10 -> R:0:0201
+OVERRIDE D4-C10 -> R:0:0201
+OVERRIDE D3-C10 -> R:0:0201
+OVERRIDE D2-C10 -> R:0:0201
+OVERRIDE D1-C10 -> R:0:0201
+OVERRIDE D6-L1 -> L:4.7uh:0603
+OVERRIDE D5-L1 -> L:4.7uh:0603
+OVERRIDE D4-L1 -> L:4.7uh:0603
+OVERRIDE D3-L1 -> L:4.7uh:0603
+OVERRIDE D2-L1 -> L:4.7uh:0603
+OVERRIDE D1-L1 -> L:4.7uh:0603
+BOM lines: 75, placements: 886
+    40  C473482    1M 1% 0201
+     5  C473048    10k 1% 0201
+     5  C270345    47k 1% 0201
+    10  C270346    4.7k 1% 0201
+    11  C270359    200R 1% 0201
+    11  C473517    2.2R 1% 0201
+    12  C270344    5.1k 1% 0201
+    11  C270337    0R 0201
+    63  C26083     1M 1% 0402
+    10  C25117     470R 1% 0402
+    20  C25104     330R 1% 0402
+     2  C25905     5.1k 1% 0402
+     3  C11616     510k 1% 0402
+     6  C25741     100k 1% 0402
+     1  C4109      2k 1% 0402
+     8  C25744     10k 1% 0402
+     2  C17168     0R 0402
+     1  C27000     232k 1% 0402
+     1  C25126     560R 1% 0402
+     4  C25092     22R 1% 0402
+     2  C270630    2R 1% 0402
+    43  C76934     100nF 10V X5R 0201
+    22  C2880368   4.7uF 6.3V X5R 0201
+    22  C319184    2.2uF 10V X5R 0201
+    11  C91603     1pF C0G 25V 0201 high-Q
+    11  C1864231   1.2pF C0G 50V ±0.05pF 0201 high-Q
+    11  C435397    1.5pF C0G 25V ±0.05pF 0201 high-Q
+    58  C1525      100nF 16V X7R 0402
+    47  C315248    10uF 10V X5R 0402
+     5  C23733     4.7uF 10V X5R 0402
+    24  C107369    2.2uF 10V X5R 0402
+    32  C52923     1uF 25V X5R 0402
+    50  C1546      100pF 50V C0G 0402
+    11  C60133     10nF 50V X7R 0402
+     2  C1523      1nF 50V X7R 0402
+     1  C1531      2.2nF 50V X7R 0402
+     1  C161349    0.7pF C0G 50V 0402 high-Q
+     5  C19702     10uF 10V X5R 0603
+     5  C86295     22uF 10V X5R 0603
+     3  C1705      4.7uF 10V X5R 0603
+     5  C342635    33uF 10V X5R 0805
+     7  C2049745   2.2uH DFE201210U-2R2M=P2
+    11  C76799     4.7uH 0603 120mA MLZ1608
+     2  C76798     10uH 0603 90mA
+    11  C98039     1.0nH 0201 RF 750mA
+    11  C237380    3.3nH 0201 RF high-Q ±0.1nH
+    11  C237447    3.6nH 0201 RF high-Q ±0.1nH
+    11  C237443    4.7nH 0201 RF high-Q ±3%
+     1  C86061     2.2nH 0402 RF
+    11  C83991     Ferrite 120R@100MHz 0201
+    44  C14709     Ferrite 120R@100MHz 0603
+    11  C52031439  nRF54LM20A-PAAA
+     1  C3606967   nRF5340-QKAA
+     5  C25346894  nPM1300-CAAA
+     2  C965907    CS43131-CNZR
+     1  C5455585   ETA6003Q3Q
+     1  C19274408  SC7A20HTR
+     1  C163219    TLV62568DBVR
+     1  C426476    RT9080-18GJ5
+     6  C5125893   AW37030D180DNR 1.8V LDO
+    30  C3288239   PMX100UN
+    11  C12333     PRTR5V0U2X
+     1  C7519      USBLC6-2SC6
+     1  C5116457   RHTVSBC0321-T
+    15  C22461783  XL-Z1415RGBA-SG
+    12  C187794    32MHz 8pF 10ppm 2016
+     5  C5271168   32.768kHz 6pF 2012
+    12  C17531353  2450AT07A0100T chip antenna
+    12  C2927038   USB-C 16P (USB4105-GF-A compatible)
+     5  C385130    BM02B-SURS-TF
+     5  C224194    FH34SRJ-6S-0.5SH(50)
+     1  C157929    S3B-PH-K-S
+    15  C403989    D2F-01F
+    10  C145852    K3-1293S-E2
+     5  C398938    EC10E1260502 scroll encoder
+Excluded placements:
+  D1-C13: StandardNoBOM (not in BOM)
+  D1-C14: StandardNoBOM (not in BOM)
+  D1-TP1: StandardNoBOM (not in BOM)
+  D1-TP2: StandardNoBOM (not in BOM)
+  D1-TP3: StandardNoBOM (not in BOM)
+  D1-TP4: StandardNoBOM (not in BOM)
+  D1-TP5: StandardNoBOM (not in BOM)
+  D1-TP6: StandardNoBOM (not in BOM)
+  D1-TP7: StandardNoBOM (not in BOM)
+  D1-TP8: StandardNoBOM (not in BOM)
+  D2-C13: StandardNoBOM (not in BOM)
+  D2-C14: StandardNoBOM (not in BOM)
+  D2-TP1: StandardNoBOM (not in BOM)
+  D2-TP2: StandardNoBOM (not in BOM)
+  D2-TP3: StandardNoBOM (not in BOM)
+  D2-TP4: StandardNoBOM (not in BOM)
+  D2-TP5: StandardNoBOM (not in BOM)
+  D2-TP6: StandardNoBOM (not in BOM)
+  D2-TP7: StandardNoBOM (not in BOM)
+  D2-TP8: StandardNoBOM (not in BOM)
+  D3-C13: StandardNoBOM (not in BOM)
+  D3-C14: StandardNoBOM (not in BOM)
+  D3-TP1: StandardNoBOM (not in BOM)
+  D3-TP2: StandardNoBOM (not in BOM)
+  D3-TP3: StandardNoBOM (not in BOM)
+  D3-TP4: StandardNoBOM (not in BOM)
+  D3-TP5: StandardNoBOM (not in BOM)
+  D3-TP6: StandardNoBOM (not in BOM)
+  D3-TP7: StandardNoBOM (not in BOM)
+  D3-TP8: StandardNoBOM (not in BOM)
+  D4-C13: StandardNoBOM (not in BOM)
+  D4-C14: StandardNoBOM (not in BOM)
+  D4-TP1: StandardNoBOM (not in BOM)
+  D4-TP2: StandardNoBOM (not in BOM)
+  D4-TP3: StandardNoBOM (not in BOM)
+  D4-TP4: StandardNoBOM (not in BOM)
+  D4-TP5: StandardNoBOM (not in BOM)
+  D4-TP6: StandardNoBOM (not in BOM)
+  D4-TP7: StandardNoBOM (not in BOM)
+  D4-TP8: StandardNoBOM (not in BOM)
+  D5-C13: StandardNoBOM (not in BOM)
+  D5-C14: StandardNoBOM (not in BOM)
+  D5-TP1: StandardNoBOM (not in BOM)
+  D5-TP2: StandardNoBOM (not in BOM)
+  D5-TP3: StandardNoBOM (not in BOM)
+  D5-TP4: StandardNoBOM (not in BOM)
+  D5-TP5: StandardNoBOM (not in BOM)
+  D5-TP6: StandardNoBOM (not in BOM)
+  D5-TP7: StandardNoBOM (not in BOM)
+  D5-TP8: StandardNoBOM (not in BOM)
+  D6-C13: StandardNoBOM (not in BOM)
+  D6-C14: StandardNoBOM (not in BOM)
+  D6-TP1: StandardNoBOM (not in BOM)
+  D6-TP2: StandardNoBOM (not in BOM)
+  D6-TP3: StandardNoBOM (not in BOM)
+  D6-TP4: StandardNoBOM (not in BOM)
+  D6-TP5: StandardNoBOM (not in BOM)
+  D6-TP6: StandardNoBOM (not in BOM)
+  D6-TP7: StandardNoBOM (not in BOM)
+  D6-TP8: StandardNoBOM (not in BOM)
+  H-C10: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-C12: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-C39: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-J5: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-TP1: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-TP2: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-TP3: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-TP4: not in current KiCad schematic BOM (PCB-only or stale import)
+  H-TP5: test pad
+  H-TP6: test pad
+  H-TP7: test pad
+  M1-C32: StandardNoBOM (not in BOM)
+  M1-C33: StandardNoBOM (not in BOM)
+  M1-TP1: StandardNoBOM (not in BOM)
+  M1-TP2: StandardNoBOM (not in BOM)
+  M1-TP3: StandardNoBOM (not in BOM)
+  M1-TP4: StandardNoBOM (not in BOM)
+  M1-TP5: StandardNoBOM (not in BOM)
+  M1-TP6: StandardNoBOM (not in BOM)
+  M1-TP7: StandardNoBOM (not in BOM)
+  M1-TP8: StandardNoBOM (not in BOM)
+  M1-TP9: StandardNoBOM (not in BOM)
+  M1-U3: excluded by rule (PAW3395)
+  M2-C32: StandardNoBOM (not in BOM)
+  M2-C33: StandardNoBOM (not in BOM)
+  M2-TP1: StandardNoBOM (not in BOM)
+  M2-TP2: StandardNoBOM (not in BOM)
+  M2-TP3: StandardNoBOM (not in BOM)
+  M2-TP4: StandardNoBOM (not in BOM)
+  M2-TP5: StandardNoBOM (not in BOM)
+  M2-TP6: StandardNoBOM (not in BOM)
+  M2-TP7: StandardNoBOM (not in BOM)
+  M2-TP8: StandardNoBOM (not in BOM)
+  M2-TP9: StandardNoBOM (not in BOM)
+  M2-U3: excluded by rule (PAW3395)
+  M3-C32: StandardNoBOM (not in BOM)
+  M3-C33: StandardNoBOM (not in BOM)
+  M3-TP1: StandardNoBOM (not in BOM)
+  M3-TP2: StandardNoBOM (not in BOM)
+  M3-TP3: StandardNoBOM (not in BOM)
+  M3-TP4: StandardNoBOM (not in BOM)
+  M3-TP5: StandardNoBOM (not in BOM)
+  M3-TP6: StandardNoBOM (not in BOM)
+  M3-TP7: StandardNoBOM (not in BOM)
+  M3-TP8: StandardNoBOM (not in BOM)
+  M3-TP9: StandardNoBOM (not in BOM)
+  M3-U3: excluded by rule (PAW3395)
+  M4-C32: StandardNoBOM (not in BOM)
+  M4-C33: StandardNoBOM (not in BOM)
+  M4-TP1: StandardNoBOM (not in BOM)
+  M4-TP2: StandardNoBOM (not in BOM)
+  M4-TP3: StandardNoBOM (not in BOM)
+  M4-TP4: StandardNoBOM (not in BOM)
+  M4-TP5: StandardNoBOM (not in BOM)
+  M4-TP6: StandardNoBOM (not in BOM)
+  M4-TP7: StandardNoBOM (not in BOM)
+  M4-TP8: StandardNoBOM (not in BOM)
+  M4-TP9: StandardNoBOM (not in BOM)
+  M4-U3: excluded by rule (PAW3395)
+  M5-C32: StandardNoBOM (not in BOM)
+  M5-C33: StandardNoBOM (not in BOM)
+  M5-TP1: StandardNoBOM (not in BOM)
+  M5-TP2: StandardNoBOM (not in BOM)
+  M5-TP3: StandardNoBOM (not in BOM)
+  M5-TP4: StandardNoBOM (not in BOM)
+  M5-TP5: StandardNoBOM (not in BOM)
+  M5-TP6: StandardNoBOM (not in BOM)
+  M5-TP7: StandardNoBOM (not in BOM)
+  M5-TP8: StandardNoBOM (not in BOM)
+  M5-TP9: StandardNoBOM (not in BOM)
+  M5-U3: excluded by rule (PAW3395)
