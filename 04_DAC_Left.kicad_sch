@@ -2465,6 +2465,29 @@
 			)
 		)
 	)
+	(global_label "VSYS"
+		(shape bidirectional)
+		(at 260.35 114.3 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "c2bb18bb-c6fc-4fa9-b39b-eaa72c01d020")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 260.35 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "VDD_1V8"
 		(shape bidirectional)
 		(at 180.34 111.76 180)
@@ -2550,30 +2573,6 @@
 				(font
 					(size 1 1)
 				)
-			)
-		)
-	)
-	(global_label "VBAT"
-		(shape passive)
-		(at 260.35 114.3 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f4d4edda-c0ed-4fac-8496-b4069200a6e0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 266.2647 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)

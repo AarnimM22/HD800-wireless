@@ -155,7 +155,7 @@
         "min_connection": 0.1,
         "min_copper_edge_clearance": 0.2,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.2,
+        "min_hole_clearance": 0.15,
         "min_hole_to_hole": 0.2,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -163,9 +163,9 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
+        "min_through_hole_diameter": 0.2,
         "min_track_width": 0.1,
-        "min_via_annular_width": 0.1,
+        "min_via_annular_width": 0.05,
         "min_via_diameter": 0.4,
         "solder_mask_to_copper_clearance": 0.005,
         "use_height_for_length_calcs": true
@@ -724,7 +724,7 @@
         "uuid": "89d30dcd-e991-4e32-b460-83f5b37a2b9e"
       }
     ],
-    "used_designators": "AE1,L2,#PWR1-94,C5-8,C10,C12-15,C20,C40,C57-72,J2,J4-5,R7-11,R15-17,R37,R42-43,U3-5,U7",
+    "used_designators": "D2,L2,AE1-2,#PWR1-95,C5-8,C10,C12-15,C20,C40,C57-72,J2,J4-5,R7-11,R15-19,R37,R42-43,U3-5,U7,H1-3,TP5-7",
     "variants": []
   },
   "sheets": [
