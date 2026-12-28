@@ -12,6 +12,8 @@ _rows = [
     ('R:2.2:0201', '2.2R 1% 0201', '0201', 'C473517', '0201WMF220KTEE', 'JLC stock 4,136'),
     ('R:5.1k:0201', '5.1k 1% 0201', '0201', 'C270344', '0201WMF5101TEE', ''),
     ('R:0:0201', '0R 0201', '0201', 'C270337', '0201WMJ0000TEE', ''),
+    # ---- resistors 0603
+    ('R:0:0603', '0R 0603', '0603', 'C21189', '0603WAF0000T5E', 'Replaces the USB ground and shell ferrites; VBUS keeps its ferrite'),
     # ---- resistors 0402 (all 1%)
     ('R:1m:0402', '1M 1% 0402', '0402', 'C26083', '0402WGF1004TCE', ''),
     ('R:470:0402', '470R 1% 0402', '0402', 'C25117', '0402WGF4700TCE', ''),
@@ -51,7 +53,7 @@ _rows = [
     ('C:33uf:0805', '33uF 10V X5R 0805', '0805', 'C342635', 'C2012X5R1A336MTJ00E', '10V instead of ActiveBOM 6.3V C432920'),
     # ---- inductors / beads
     ('DFE2R2', '2.2uH DFE201210U-2R2M=P2', '0805', 'C2049745', 'DFE201210U-2R2M=P2', 'HD800 L1/L2 changed from 1R0 to 2R2 (per design note)'),
-    ('L:4.7uh:0603', '4.7uH 0603 120mA MLZ1608', '0603', 'C76799', 'MLZ1608M4R7WT000', 'Nordic ref L1: 4.7uH 0603 120mA 0.65ohm. Dongle L1 footprint must change 0402 -> 0603'),
+    ('L:4.7uh:0603', '4.7uH 0603 120mA MLZ1608', '0603', 'C76799', 'MLZ1608M4R7WT000', 'Nordic ref L1: 4.7uH 0603 120mA 0.65ohm'),
     ('L:10uh:0603', '10uH 0603 90mA', '0603', 'C76798', 'MLZ1608M100WT000', ''),
     ('L:1nh:0201', '1.0nH 0201 RF 750mA', '0201', 'C98039', 'LQP03TN1N0B02D', 'Nordic ref L5: 750mA ±0.2nH'),
     ('L:3.3nh:0201', '3.3nH 0201 RF high-Q ±0.1nH', '0201', 'C237380', 'LQP03HQ3N3B02D', 'Nordic ref L4: 500mA ±0.1nH 170mohm'),
@@ -114,7 +116,15 @@ OVERRIDES = {
     ('D', 'C10'): 'R:0:0201',  # dongle antenna series element, fitted 0R like mouse RF0R
     ('H', 'L1'): 'DFE2R2',     # HD800 schematic value says 1R0; design note / intent is 2R2
     ('H', 'L2'): 'DFE2R2',
-    ('D', 'L1'): 'L:4.7uh:0603',  # same part as mouse L2; dongle footprint to be changed to 0603
+    ('D', 'L1'): 'L:4.7uh:0603',  # same part as mouse L2
+    # USB ground and shell ferrites -> 0R. The VBUS ferrites stay (mouse FB4, dongle FB2).
+    # The numbering differs between the boards.
+    ('M', 'FB1'): 'R:0:0603',  # shell
+    ('M', 'FB2'): 'R:0:0603',  # USB GND
+    ('M', 'FB3'): 'R:0:0603',  # USB GND
+    ('D', 'FB3'): 'R:0:0603',  # shell
+    ('D', 'FB4'): 'R:0:0603',  # USB GND
+    ('D', 'FB5'): 'R:0:0603',  # USB GND
 }
 REMAP = {
     'C:15uf:0603': 'C:22uf:0603',  # HD800 15uF -> 22uF/10V, merges with C13
@@ -124,7 +134,9 @@ REMAP = {
 def line_key(t, des, value, comment, pkg, fp):
     """Return a LINES key, or None to leave the placement out of the BOM."""
     if t == 'M' and des == 'U3':
-        return None  # PAW3395 sourced by the user
+        return None  # PAW3955 sourced by the user
+    if t == 'M' and des == 'EN1':
+        return None  # scroll encoder: not assembled at JLC, soldered by hand
     for text in (value, comment):  # Value wins over the note/comment
         for pat, key in NAMED:
             if text and re.search(pat, text, re.I):

@@ -1,4 +1,4 @@
-"""Build a JLC BOM + CPL for the mouse/dongle/HD800 panel.
+"""Build a JLC BOM + CPL for the mouse/dongle panel (HD800 optional, see INCLUDE_HD800).
 
 Usage: python -I -X utf8 build_panel.py [pick_place.txt]
 Inputs (same folder): mouse_sch.json, dongle_sch.json, hd800_bom.csv, parts.py
@@ -11,9 +11,36 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from parts import LINES, OVERRIDES, line_key  # noqa: E402
 
-PNP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'panel_pick_place_altium.txt')
+PNP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'panel_pick_place_computed.txt')
 MIL = 0.0254
 log = []
+INCLUDE_HD800 = False  # HD800 dropped from the panel (cost + CS43131 stock)
+
+# JLC rotation fixes (degrees), keyed by LCSC part, or (board, LCSC part) when the boards' footprints differ.
+ROT_FIX = {
+    'C12333': 180,     # PRTR5V0U2X
+    'C22461783': 90,   # XL-Z1415RGBA-SG LED
+    'C385130': 180,    # BM02B-SURS-TF battery connector (mouse J1)
+    'C145852': 90,     # K3-1293S-E2 side switches (mouse SW2/SW3)
+    # 2450AT07A0100T antenna: JLC's marked end goes on the RF pads, as on the earlier working mouse.
+    # The RF pads are at opposite ends of the mouse and dongle footprints.
+    ('M', 'C17531353'): -90,
+    ('D', 'C17531353'): 90,
+}
+
+def jlc_rot(r, lcsc, t):
+    """Altium rotation -> JLC rotation.
+
+    Altium stores a bottom part mirrored top-to-bottom (y -> -y) before rotating it; JLC measures the
+    angle looking at the bottom, i.e. mirrored left-to-right. That makes the bottom angle 180 - rot.
+    The footprint fix is added on both sides.
+    """
+    a = 180 - r['rot'] if r['layer'] == 'BottomLayer' else r['rot']
+    return f"{(a + ROT_FIX.get((t, lcsc), ROT_FIX.get(lcsc, 0))) % 360:g}"
+
+def cpl_row(name, r, lcsc, t):
+    return dict(Designator=name, **{'Mid X': f"{r['x'] * MIL:.4f}mm", 'Mid Y': f"{r['y'] * MIL:.4f}mm"},
+                Layer='Top' if r['layer'] == 'TopLayer' else 'Bottom', Rotation=jlc_rot(r, lcsc, t))
 
 # ---------------------------------------------------------------- P&P
 def read_pnp(path):
@@ -65,8 +92,8 @@ anchors = {
     'M': [(r['x'], r['y']) for r in rows if r['des'] == 'U4' and r['fp'].startswith('BGA98')],
     'D': [(r['x'], r['y']) for r in rows if r['des'] == 'U2' and r['fp'] == 'FP-517CU-MFG'],
 }
-anchors['M'].sort(key=lambda p: (-p[1], p[0]))
-anchors['D'].sort(key=lambda p: (-p[1], p[0]))
+anchors['M'].sort(key=lambda p: (-round(p[1]), p[0]))
+anchors['D'].sort(key=lambda p: (-round(p[1]), p[0]))
 assert len(anchors['M']) == 5 and len(anchors['D']) == 6, anchors
 
 def match(rs, anc, tol=2.0):
@@ -135,15 +162,14 @@ bom = defaultdict(list)
 cpl = []
 for t, inst, r in placed:
     des, fp = r['des'], r['fp']
-    if t == '?':
+    if t == '?' or (t == 'H' and not INCLUDE_HD800):
         continue
     prefix = {'M': f'M{inst + 1}-', 'D': f'D{inst + 1}-', 'H': 'H-'}[t]
     name = prefix + des
     if (t, des) in OVERRIDES:
         key = OVERRIDES[(t, des)]
         bom[key].append(name)
-        cpl.append(dict(Designator=name, **{'Mid X': f"{r['x'] * MIL:.4f}mm", 'Mid Y': f"{r['y'] * MIL:.4f}mm"},
-                        Layer='Top' if r['layer'] == 'TopLayer' else 'Bottom', Rotation=f"{r['rot'] % 360:g}"))
+        cpl.append(cpl_row(name, r, LINES[key]['lcsc'], t))
         log.append(f'OVERRIDE {name} -> {key}')
         continue
     if t == 'H':
@@ -174,8 +200,7 @@ for t, inst, r in placed:
         log.append(f'NO LINE for {name}: key={key!r} value={value!r} comment={comment!r} fp={fp}')
         continue
     bom[key].append(name)
-    cpl.append(dict(Designator=name, **{'Mid X': f"{r['x'] * MIL:.4f}mm", 'Mid Y': f"{r['y'] * MIL:.4f}mm"},
-                    Layer='Top' if r['layer'] == 'TopLayer' else 'Bottom', Rotation=f"{r['rot'] % 360:g}"))
+    cpl.append(cpl_row(name, r, LINES[key]['lcsc'], t))
 
 # ---------------------------------------------------------------- write
 def natkey(s):
@@ -197,7 +222,7 @@ with open(os.path.join(HERE, 'panel_jlc_cpl.csv'), 'w', newline='', encoding='ut
 
 h_in_panel = {r['des'] for t, _, r in placed if t == 'H'}
 missing = sorted((d for d, r in hd.items() if d not in h_in_panel), key=natkey)
-if missing:
+if missing and INCLUDE_HD800:
     log.append(f'HD800 parts in KiCad BOM but MISSING from panel placement: {missing}')
 
 counts = {k: len(v) for k, v in bom.items()}
